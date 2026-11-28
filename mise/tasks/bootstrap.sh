@@ -103,7 +103,8 @@ step_rex() {
     && echo "--> rex: config reloaded" \
     || echo "--> rex: server not running; init.lua loads when it starts"
   if [ "$(uname -s)" = "Linux" ]; then
-    echo "    First run on a new PC: Rex Settings > default shell = WSL (Admin)"
+    echo "    First run on a new PC: Rex Settings > default shell = command 'wsl.exe --cd ~'"
+    echo "    (plain wsl.exe inherits the Windows cwd and opens in /mnt/c/Users/<you>)"
   fi
 }
 
