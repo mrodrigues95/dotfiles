@@ -36,15 +36,15 @@ fzf --version >/dev/null 2>&1 && source <(fzf --zsh)
 starship --version >/dev/null 2>&1 && eval "$(starship init zsh)"
 eza --version >/dev/null 2>&1 && alias ls='eza' ll='eza -l' la='eza -la'
 
-# WezTerm: OSC 7 reports the cwd so new tabs/splits open where you are rather
-# than the Windows home dir; OSC 0 titles the tab with the directory instead of
-# the process name (wslhost.exe).
-_wezterm_shell_integration() {
+# Terminal integration: OSC 7 reports the cwd (a Windows-side terminal like Rex
+# can't see a WSL process's cwd, so new tabs/splits would open in C:\Users);
+# OSC 0 titles the tab with the directory instead of the process (wsl.exe).
+_osc_cwd_title() {
   printf '\033]7;file://%s%s\033\\' "$HOST" "$PWD"
   print -Pn '\e]0;%~\a'
 }
 autoload -Uz add-zsh-hook
-add-zsh-hook precmd _wezterm_shell_integration
+add-zsh-hook precmd _osc_cwd_title
 
 # Machine-local settings that must not be committed (work hosts, secrets).
 # Sourced last so it can override anything above; absent on most machines.

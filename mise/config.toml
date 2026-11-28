@@ -17,13 +17,12 @@ dotfiles.root = "~/.dotfiles/home"
 "apt:zsh-autosuggestions" = "latest"
 "apt:build-essential" = "latest"
 "brew:zsh-autosuggestions" = { os = "macos" }
-"brew-cask:wezterm" = { os = "macos" }
-"brew-cask:font-hack-nerd-font" = { os = ["macos", "linux"] }
-# WezTerm on WSL comes from mise/tasks/bootstrap.sh (winget).
+# Rex (terminal) has no package yet while in beta; mise/tasks/bootstrap.sh
+# checks it's installed and links its CLI on WSL.
 
 [dotfiles]
 "~/.zshrc" = {}
-"~/.config/wezterm" = {}
+"~/.config/rex" = {}
 "~/.config/zed" = {}
 "~/.config/herdr" = {}
 "~/.config/starship.toml" = {}

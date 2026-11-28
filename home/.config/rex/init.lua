@@ -1,0 +1,4 @@
+-- Empty on purpose: default bindings. Client appearance (font, theme, default
+-- shell) is set in the app's Settings, not here.
+--
+-- After editing: `rex config check`, then `rex config reload` (or rerun bootstrap on WSL).

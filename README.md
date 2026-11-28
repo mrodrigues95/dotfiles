@@ -39,7 +39,7 @@ mise -C ~/.dotfiles run bootstrap      # provisioning task only (Pi packages, WS
 ```
 
 Pass `-l` when adding dotfiles: they live in `mise/config.toml`, not the global
-config that only holds tools. Linked files (`.zshrc`, wezterm.lua, zed settings,
+config that only holds tools. Linked files (`.zshrc`, rex init.lua, zed settings,
 agents, …) go live immediately; `apply` is only needed to create new links.
 
 Inspect state with `mise config ls`, `mise tasks ls`, `mise dot status`, and
@@ -58,7 +58,7 @@ dotfiles/
 └── home/                    # the live config files, symlinked into ~
     ├── .zshrc
     ├── .config/
-    │   ├── wezterm/         # terminal
+    │   ├── rex/             # terminal
     │   ├── zed/             # editor
     │   ├── herdr/           # workspace/tab/pane manager
     │   ├── starship.toml    # prompt
@@ -70,7 +70,7 @@ dotfiles/
 ## Where config lives
 
 `home/` is the real config. `mise dot apply` symlinks `~/.zshrc`,
-`~/.config/{wezterm,zed,herdr,starship.toml}`, `~/.pi/agent/*` authored files,
+`~/.config/{rex,zed,herdr,starship.toml}`, `~/.pi/agent/*` authored files,
 and each shared skill in `~/.agents/skills/` to matching repo paths, so editing
 here edits your live config with no drift.
 
@@ -79,8 +79,9 @@ it), so a machine can keep its own skills there without touching the repo. To
 share a skill, add it under `home/.agents/skills/` and give it a `[dotfiles]`
 entry; to stop sharing one, `mise dot unapply` it before deleting the entry. On
 WSL, native Windows apps cannot follow Linux symlinks, so `bootstrap` also copies
-wezterm.lua and zed settings to the Windows side, and links the Windows Rex CLI
-to `~/.local/bin/rex` so the `rex` agent skill works from WSL.
+zed settings and `rex/init.lua` (to `%APPDATA%\rex\`) to the Windows side, and
+links the Windows Rex CLI to `~/.local/bin/rex` so the `rex` agent skill works
+from WSL.
 
 ## Node
 
