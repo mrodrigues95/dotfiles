@@ -35,6 +35,14 @@ unset _asp
 fzf --version >/dev/null 2>&1 && source <(fzf --zsh)
 starship --version >/dev/null 2>&1 && eval "$(starship init zsh)"
 eza --version >/dev/null 2>&1 && alias ls='eza' ll='eza -l' la='eza -la'
+# Rex CLI completion, cached: generating it costs ~0.2s (on WSL `rex` is the
+# Windows CLI linked by bootstrap). Regenerated when the rex binary changes.
+if (( $+commands[rex] )); then
+  _rex_comp="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/_rex"
+  [ "$_rex_comp" -nt "${commands[rex]:A}" ] || rex completion zsh >| "$_rex_comp"
+  source "$_rex_comp"
+  unset _rex_comp
+fi
 
 # Terminal integration: OSC 7 reports the cwd (a Windows-side terminal like Rex
 # can't see a WSL process's cwd, so new tabs/splits would open in C:\Users);

@@ -60,7 +60,6 @@ dotfiles/
     ├── .config/
     │   ├── rex/             # terminal
     │   ├── zed/             # editor
-    │   ├── herdr/           # workspace/tab/pane manager
     │   ├── starship.toml    # prompt
     │   └── ...
     ├── .agents/             # shared skills + agent instructions
@@ -70,7 +69,7 @@ dotfiles/
 ## Where config lives
 
 `home/` is the real config. `mise dot apply` symlinks `~/.zshrc`,
-`~/.config/{rex,zed,herdr,starship.toml}`, `~/.pi/agent/*` authored files,
+`~/.config/{rex,zed,starship.toml}`, `~/.pi/agent/*` authored files,
 and each shared skill in `~/.agents/skills/` to matching repo paths, so editing
 here edits your live config with no drift.
 

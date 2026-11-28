@@ -24,7 +24,6 @@ dotfiles.root = "~/.dotfiles/home"
 "~/.zshrc" = {}
 "~/.config/rex" = {}
 "~/.config/zed" = {}
-"~/.config/herdr" = {}
 "~/.config/starship.toml" = {}
 # One AGENTS.md aliased to every agent tool; an explicit source is relative to
 # this file (mise/), unlike the `{}` entries above which use dotfiles.root.
