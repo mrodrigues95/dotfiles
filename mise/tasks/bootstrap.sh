@@ -88,7 +88,24 @@ step_wezterm_windows() {
   fi
 }
 
+step_rex_wsl() {
+  # WSL only: Rex runs on the Windows side, but the rex agent skill calls
+  # `rex`. Link the Windows CLI into PATH (REX_BLOCK reaches WSL via WSLENV).
+  [ "$(uname -s)" = "Linux" ] || return 0
+  command -v cmd.exe >/dev/null 2>&1 || return 0
+  local exe
+  for exe in /mnt/c/Users/*/AppData/Local/Superlogical/Rex/rex.exe; do
+    [ -x "$exe" ] || continue
+    mkdir -p "$HOME/.local/bin"
+    ln -sfn "$exe" "$HOME/.local/bin/rex"
+    echo "--> rex: ~/.local/bin/rex -> $exe"
+    return 0
+  done
+  echo "--> rex: Windows Rex not installed, skipping"
+}
+
 step_pi
 step_node_pty
 step_wezterm_windows
+step_rex_wsl
 echo "--> bootstrap task done"

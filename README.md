@@ -79,7 +79,8 @@ it), so a machine can keep its own skills there without touching the repo. To
 share a skill, add it under `home/.agents/skills/` and give it a `[dotfiles]`
 entry; to stop sharing one, `mise dot unapply` it before deleting the entry. On
 WSL, native Windows apps cannot follow Linux symlinks, so `bootstrap` also copies
-wezterm.lua and zed settings to the Windows side.
+wezterm.lua and zed settings to the Windows side, and links the Windows Rex CLI
+to `~/.local/bin/rex` so the `rex` agent skill works from WSL.
 
 ## Node
 
