@@ -61,34 +61,55 @@ step_node_pty() {
   fi
 }
 
-step_wezterm_windows() {
-  # WSL only: WezTerm runs on the Windows side. Install once, sync config always.
+step_windows_sync() {
+  # WSL only: native Windows apps cannot follow Linux symlinks, so copy their
+  # config across. Rex's server runs on Windows and reads %APPDATA%\rex\init.lua.
   [ "$(uname -s)" = "Linux" ] || return 0
   command -v cmd.exe >/dev/null 2>&1 || return 0
-  WIN_CWD=/mnt/c
-  [ -d "$WIN_CWD" ] || WIN_CWD="$HOME"
-  win_cmd() { ( cd "$WIN_CWD" && cmd.exe /c "$1" ); }
-
-  if win_cmd 'winget list --exact --id wez.wezterm' >/dev/null 2>&1; then
-    echo "--> WezTerm already installed on Windows, skipping winget"
-  else
-    echo "--> installing WezTerm via winget ..."
-    win_cmd 'winget install --id wez.wezterm --accept-source-agreements --accept-package-agreements' || {
-      echo "    WARNING: winget install failed; install manually from https://wezterm.org"
-    }
+  local appdata
+  appdata="$(cd /mnt/c && cmd.exe /c 'echo %APPDATA%' 2>/dev/null | tr -d '\r')"
+  appdata="$(wslpath -u "$appdata" 2>/dev/null || true)"
+  if [ -z "$appdata" ] || [ ! -d "$appdata" ]; then
+    echo "    WARNING: could not detect %APPDATA%; copy zed settings.json + rex/init.lua manually"
+    return
   fi
-  WIN_PROFILE="$(wslpath -u "$(win_cmd 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")"
-  if [ -n "$WIN_PROFILE" ]; then
-    mkdir -p "$WIN_PROFILE/.config/wezterm" "$WIN_PROFILE/AppData/Roaming/Zed"
-    cp "$REPO_ROOT/home/.config/wezterm/wezterm.lua" "$WIN_PROFILE/.config/wezterm/wezterm.lua"
-    cp "$REPO_ROOT/home/.config/zed/settings.json" "$WIN_PROFILE/AppData/Roaming/Zed/settings.json"
-    echo "--> synced wezterm + zed config to Windows side"
-  else
-    echo "    WARNING: could not detect Windows profile; copy wezterm.lua + settings.json manually"
+  mkdir -p "$appdata/Zed" "$appdata/rex"
+  cp "$REPO_ROOT/home/.config/zed/settings.json" "$appdata/Zed/settings.json"
+  cp "$REPO_ROOT/home/.config/rex/init.lua" "$appdata/rex/init.lua"
+  echo "--> synced zed + rex config to Windows side"
+}
+
+step_rex() {
+  # Rex is a beta with no package to install from, so only check for it.
+  # On WSL the app and server are Windows-side: link rex.exe into PATH for the
+  # rex agent skill (REX_BLOCK reaches WSL via WSLENV).
+  local exe
+  if [ "$(uname -s)" = "Linux" ] && command -v cmd.exe >/dev/null 2>&1; then
+    for exe in /mnt/c/Users/*/AppData/Local/Superlogical/Rex/rex.exe; do
+      [ -x "$exe" ] || continue
+      mkdir -p "$HOME/.local/bin"
+      ln -sfn "$exe" "$HOME/.local/bin/rex"
+      echo "--> rex: ~/.local/bin/rex -> $exe"
+      break
+    done
+  fi
+  if ! command -v rex >/dev/null 2>&1; then
+    echo "--> WARNING: Rex not installed. Install it from https://www.superlogical.com/rex/docs/installation"
+    echo "    (beta: downloads need a Discord login), then rerun bootstrap."
+    return
+  fi
+  # The server reads init.lua at start and doesn't watch it; no server = nothing to reload.
+  rex --autostart=false config reload >/dev/null 2>&1 \
+    && echo "--> rex: config reloaded" \
+    || echo "--> rex: server not running; init.lua loads when it starts"
+  if [ "$(uname -s)" = "Linux" ]; then
+    echo "    First run on a new PC: Rex Settings > default shell = command 'wsl.exe --cd ~'"
+    echo "    (plain wsl.exe inherits the Windows cwd and opens in /mnt/c/Users/<you>)"
   fi
 }
 
 step_pi
 step_node_pty
-step_wezterm_windows
+step_windows_sync
+step_rex
 echo "--> bootstrap task done"

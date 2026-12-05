@@ -14,7 +14,6 @@ fzf = "latest"
 jq = "latest"
 eza = "latest"
 starship = "latest"
-herdr = "latest"
 # Pi CLI. A mise tool rather than `npm install -g`, so it survives node upgrades
 # without an npm prefix in ~/.npmrc (nvm refuses to run when one is set).
 "npm:@earendil-works/pi-coding-agent" = "latest"
