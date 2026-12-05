@@ -16,6 +16,9 @@
     "nvim-nightfox": true,
     "colored-zed-icons-theme": true
   },
+ 	"buffer_font_features": {
+		"calt": false
+	},
   "lsp": {
     "vtsls": {
       "settings": {
