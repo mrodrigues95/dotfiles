@@ -1,72 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "show-me": {
-      "source": "humanlayer/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/humanlayer/skills.git",
-      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "skillFolderHash": "0bdb821a21e793a4f6f82a7078c052154447e5cc",
-      "installedAt": "2026-09-03T19:57:57.241Z",
-      "updatedAt": "2026-09-03T19:57:57.241Z"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "f0732035b8b1b60ae39454e4191caef32fa91903",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-09-03T19:59:24.137Z",
-      "updatedAt": "2026-09-03T19:59:24.137Z"
-    },
-    "writing-for-agents": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-09-03T19:59:24.138Z",
-      "updatedAt": "2026-09-03T19:59:24.138Z"
-    },
-    "general-code-reviewing": {
-      "source": "lox/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lox/agent-skills.git",
-      "skillPath": "general-code-reviewing/SKILL.md",
-      "skillFolderHash": "6f357cb14cd0051e47339b55c68b4361df705617",
-      "installedAt": "2026-09-06T15:35:45.132Z",
-      "updatedAt": "2026-09-06T15:37:08.740Z"
-    },
-    "adversarial-code-reviewing": {
-      "source": "lox/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lox/agent-skills.git",
-      "skillPath": "adversarial-code-reviewing/SKILL.md",
-      "skillFolderHash": "572afd490fb2bc24f623b81a55dd0b38a7a5aba5",
-      "installedAt": "2026-09-06T15:37:08.737Z",
-      "updatedAt": "2026-09-06T15:37:08.737Z"
-    },
-    "simplicity-review": {
-      "source": "lox/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lox/agent-skills.git",
-      "skillPath": "simplicity-review/SKILL.md",
-      "skillFolderHash": "efbf8891fca6225b2e08d545a1764098e8b2c0fb",
-      "installedAt": "2026-09-06T15:37:08.741Z",
-      "updatedAt": "2026-09-06T15:37:08.741Z"
-    },
-    "i-have-adhd": {
-      "source": "ayghri/i-have-adhd",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
-      "skillPath": "skills/i-have-adhd/SKILL.md",
-      "skillFolderHash": "759f1e56d0d2fdd3819d2a53b81e72767c08d914",
-      "installedAt": "2026-10-31T14:45:31.225Z",
-      "updatedAt": "2026-10-31T14:45:31.225Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -86,5 +18,78 @@
     "warp",
     "zed",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "adversarial-code-reviewing": {
+      "commit": "f3b7d3d9a771557e6ec727e31b03724ff4defda9",
+      "installedAt": "2026-09-06T15:37:08.737Z",
+      "skillFolderHash": "60a8713ade1cdac2c4fa4b39c64f6db4aecd0061",
+      "skillPath": "adversarial-code-reviewing/SKILL.md",
+      "source": "lox/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lox/agent-skills.git",
+      "updatedAt": "2026-12-19T16:02:04.307Z"
+    },
+    "general-code-reviewing": {
+      "installedAt": "2026-09-06T15:35:45.132Z",
+      "skillFolderHash": "6f357cb14cd0051e47339b55c68b4361df705617",
+      "skillPath": "general-code-reviewing/SKILL.md",
+      "source": "lox/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lox/agent-skills.git",
+      "updatedAt": "2026-09-06T15:37:08.740Z"
+    },
+    "grilling": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "installedAt": "2026-09-03T19:59:24.137Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-19T16:02:07.011Z"
+    },
+    "i-have-adhd": {
+      "commit": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "installedAt": "2026-10-31T14:45:31.225Z",
+      "skillFolderHash": "e7eccf21fb5f410ad08e5ae2c04838b21530f0ba",
+      "skillPath": "skills/i-have-adhd/SKILL.md",
+      "source": "ayghri/i-have-adhd",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
+      "updatedAt": "2026-12-19T15:57:56.527Z"
+    },
+    "show-me": {
+      "commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "installedAt": "2026-09-03T19:57:57.241Z",
+      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "source": "humanlayer/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/humanlayer/skills.git",
+      "updatedAt": "2026-12-19T16:02:07.022Z"
+    },
+    "simplicity-review": {
+      "commit": "f3b7d3d9a771557e6ec727e31b03724ff4defda9",
+      "installedAt": "2026-09-06T15:37:08.741Z",
+      "skillFolderHash": "cf40ade13175342ddc2b05ff1398c7e6992b89fb",
+      "skillPath": "simplicity-review/SKILL.md",
+      "source": "lox/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lox/agent-skills.git",
+      "updatedAt": "2026-12-19T16:02:04.322Z"
+    },
+    "writing-for-agents": {
+      "installedAt": "2026-09-03T19:59:24.138Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-09-03T19:59:24.138Z"
+    }
+  },
+  "version": 3
 }
